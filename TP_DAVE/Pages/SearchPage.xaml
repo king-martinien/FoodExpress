@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:TP_DAVE.ViewModels"
+             xmlns:models="clr-namespace:TP_DAVE.Models"
+             xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons"
+             x:Class="TP_DAVE.Pages.SearchPage"
+             x:DataType="vm:SearchViewModel"
+             Title="Menu"
+             BackgroundColor="{StaticResource LightGray}">
+
+    <ContentPage.BindingContext>
+        <vm:SearchViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto,Auto,*">
+        <!-- Header -->
+        <Grid Grid.Row="0" 
+              Padding="20,10" 
+              BackgroundColor="White"
+              ColumnDefinitions="Auto,*">
+            <Label Grid.Column="0" 
+                   Text="Menu" 
+                   FontSize="24" 
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Black}"
+                   VerticalOptions="Center"/>
+        </Grid>
+
+        <!-- Search Bar -->
+        <Grid Grid.Row="1" 
+              Padding="20,10" 
+              BackgroundColor="White"
+              Margin="0,0,0,10">
+            <Grid ColumnDefinitions="*,Auto">
+                <Entry Grid.Column="0" 
+                       Placeholder="Search for food..."
+                       FontSize="16"
+                       TextColor="{StaticResource Black}"
+                       PlaceholderColor="{StaticResource Gray400}"
+                       BackgroundColor="{StaticResource LightGray}"
+                       HeightRequest="45"
+                       Margin="0,0,10,0"
+                       Text="{Binding SearchText}"/>
+                <Grid Grid.Column="1" 
+                      BackgroundColor="{StaticResource Teal}"
+                      CornerRadius="8"
+                      WidthRequest="45"
+                      HeightRequest="45">
+                    <mi:MauiIcon Icon="{mi:Material Search}" 
+                                 WidthRequest="20"
+                                 HeightRequest="20"
+                                 IconColor="White"
+                                 VerticalOptions="Center"
+                                 HorizontalOptions="Center"/>
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <!-- Scrollable Content -->
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout Spacing="15" Margin="20,0,20,10">
+                <Label Text="Categories" 
+                       FontSize="18" 
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Black}"/>
+                
+                <CollectionView ItemsSource="{Binding Categories}" 
+                                Orientation="Horizontal"
+                                HeightRequest="50"
+                                HorizontalScrollBarVisibility="Never">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Category">
+                            <Frame Margin="0" 
+                                   Padding="20,12" 
+                                   CornerRadius="10" 
+                                   BackgroundColor="White"
+                                   HasShadow="False"
+                                   HeightRequest="50"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="Start">
+                                <Label Text="{Binding Name}" 
+                                       FontSize="14"
+                                       TextColor="{StaticResource Black}"/>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- Food Items Grid -->
+                <Label Text="All Items" 
+                       FontSize="18" 
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Black}"
+                       Margin="0,10,0,10"/>
+                
+                <CollectionView ItemsSource="{Binding AllItems}">
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Vertical" 
+                                         Span="2" 
+                                         HorizontalItemSpacing="10"
+                                         VerticalItemSpacing="15"/>
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:FoodItem">
+                            <Frame Padding="15" 
+                                   CornerRadius="15" 
+                                   BackgroundColor="White"
+                                   HasShadow="True"
+                                   HeightRequest="220">
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnItemTapped" />
+                                </Frame.GestureRecognizers>
+                                <Grid RowDefinitions="Auto,*,Auto,Auto,Auto">
+                                    <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                                        <Frame Grid.Column="0" 
+                                               IsVisible="{Binding IsNew}"
+                                               BackgroundColor="Red"
+                                               Padding="5,2"
+                                               CornerRadius="5"
+                                               HasShadow="False">
+                                            <Label Text="NEW" 
+                                                   FontSize="10" 
+                                                   FontAttributes="Bold"
+                                                   TextColor="White"/>
+                                        </Frame>
+                                        <mi:MauiIcon Grid.Column="1" 
+                                                     Icon="{mi:Material Favorite}" 
+                                                     WidthRequest="18"
+                                                     HeightRequest="18"
+                                                     IconColor="Red"
+                                                     IsVisible="{Binding IsFavorite}"
+                                                     VerticalOptions="Center"
+                                                     HorizontalOptions="End"/>
+                                    </Grid>
+                                    
+                                    <Frame Grid.Row="1" 
+                                           BackgroundColor="{StaticResource Gray200}"
+                                           CornerRadius="10"
+                                           HasShadow="False"
+                                           Padding="0"
+                                           Margin="0,5,0,5">
+                                        <mi:MauiIcon Icon="{mi:Material Restaurant}" 
+                                                     WidthRequest="40"
+                                                     HeightRequest="40"
+                                                     IconColor="{StaticResource Gray500}"
+                                                     VerticalOptions="Center"
+                                                     HorizontalOptions="Center"/>
+                                    </Frame>
+                                    
+                                    <Label Grid.Row="2" 
+                                           Text="{Binding Name}" 
+                                           FontSize="14" 
+                                           FontAttributes="Bold"
+                                           TextColor="{StaticResource Black}"
+                                           Margin="0,5,0,5"
+                                           LineBreakMode="TailTruncation"
+                                           MaxLines="2"/>
+                                    
+                                    <Label Grid.Row="3" 
+                                           Text="{Binding Price, StringFormat='${0:F2}'}" 
+                                           FontSize="16" 
+                                           FontAttributes="Bold"
+                                           TextColor="{StaticResource Teal}"
+                                           Margin="0,0,0,5"/>
+                                    
+                                    <Grid Grid.Row="4" 
+                                          BackgroundColor="{StaticResource Teal}"
+                                          CornerRadius="20"
+                                          WidthRequest="35"
+                                          HeightRequest="35"
+                                          HorizontalOptions="Start"
+                                          VerticalOptions="Center">
+                                        <mi:MauiIcon Icon="{mi:Material Add}" 
+                                                     WidthRequest="18"
+                                                     HeightRequest="18"
+                                                     IconColor="White"
+                                                     VerticalOptions="Center"
+                                                     HorizontalOptions="Center"/>
+                                    </Grid>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>
+

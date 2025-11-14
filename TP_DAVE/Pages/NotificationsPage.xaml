@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:TP_DAVE.ViewModels"
+             xmlns:models="clr-namespace:TP_DAVE.Models"
+             xmlns:converters="clr-namespace:TP_DAVE.Converters"
+             xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons"
+             x:Class="TP_DAVE.Pages.NotificationsPage"
+             x:DataType="vm:NotificationsViewModel"
+             Title="Notifications"
+             BackgroundColor="{StaticResource LightGray}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:NotificationTypeToColorConverter x:Key="NotificationTypeToColorConverter" />
+            <converters:NotificationTypeToIconConverter x:Key="NotificationTypeToIconConverter" />
+            <converters:InvertedBoolConverter x:Key="InvertedBoolConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.BindingContext>
+        <vm:NotificationsViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Header -->
+        <Grid Grid.Row="0" 
+              Padding="20,10" 
+              BackgroundColor="White"
+              ColumnDefinitions="Auto,*,Auto">
+            <Label Grid.Column="0" 
+                   Text="Notifications" 
+                   FontSize="24" 
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Black}"
+                   VerticalOptions="Center"/>
+            
+            <Button Grid.Column="2" 
+                    Text="Mark all as read" 
+                    FontSize="12"
+                    TextColor="{StaticResource Teal}"
+                    BackgroundColor="Transparent"
+                    Padding="0"
+                    VerticalOptions="Center"/>
+        </Grid>
+
+        <!-- Notifications List -->
+        <ScrollView Grid.Row="1">
+            <CollectionView ItemsSource="{Binding Notifications}" 
+                            Margin="20,10"
+                            SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Notification">
+                        <Frame Margin="0,0,0,15" 
+                               Padding="20" 
+                               CornerRadius="15" 
+                               BackgroundColor="White"
+                               HasShadow="True">
+                            <Grid ColumnDefinitions="Auto,*,Auto" 
+                                  RowDefinitions="Auto,Auto,Auto"
+                                  ColumnSpacing="15"
+                                  RowSpacing="5">
+                                
+                                <!-- Icon -->
+                                <Frame Grid.Column="0" 
+                                       Grid.RowSpan="3"
+                                       WidthRequest="50" 
+                                       HeightRequest="50" 
+                                       CornerRadius="25" 
+                                       BackgroundColor="{Binding Type, Converter={StaticResource NotificationTypeToColorConverter}}"
+                                       HasShadow="False"
+                                       Padding="0"
+                                       VerticalOptions="Start">
+                                    <mi:MauiIcon Icon="{Binding Type, Converter={StaticResource NotificationTypeToIconConverter}}" 
+                                                 WidthRequest="24"
+                                                 HeightRequest="24"
+                                                 IconColor="White"
+                                                 VerticalOptions="Center"
+                                                 HorizontalOptions="Center"/>
+                                </Frame>
+                                
+                                <!-- Title and Read Indicator -->
+                                <Grid Grid.Column="1" 
+                                      Grid.Row="0"
+                                      ColumnDefinitions="*,Auto">
+                                    <Label Text="{Binding Title}" 
+                                           FontSize="18" 
+                                           FontAttributes="Bold"
+                                           TextColor="{StaticResource Black}"
+                                           VerticalOptions="Center"/>
+                                    
+                                    <Frame Grid.Column="1" 
+                                           IsVisible="{Binding IsRead, Converter={StaticResource InvertedBoolConverter}}"
+                                           WidthRequest="10" 
+                                           HeightRequest="10" 
+                                           CornerRadius="5" 
+                                           BackgroundColor="{StaticResource Teal}"
+                                           HasShadow="False"
+                                           Padding="0"
+                                           VerticalOptions="Center"/>
+                                </Grid>
+                                
+                                <!-- Message -->
+                                <Label Grid.Column="1" 
+                                       Grid.Row="1"
+                                       Text="{Binding Message}" 
+                                       FontSize="14" 
+                                       TextColor="{StaticResource Gray600}"
+                                       LineBreakMode="WordWrap"
+                                       Margin="0,5,0,5"/>
+                                
+                                <!-- Date -->
+                                <Label Grid.Column="1" 
+                                       Grid.Row="2"
+                                       Text="{Binding Date, StringFormat='{0:MMM dd, yyyy HH:mm}'}" 
+                                       FontSize="12" 
+                                       TextColor="{StaticResource Gray500}"/>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout HorizontalOptions="Center" 
+                                         VerticalOptions="Center"
+                                         Spacing="20"
+                                         Margin="40">
+                        <mi:MauiIcon Icon="{mi:Material NotificationsNone}" 
+                                     WidthRequest="64"
+                                     HeightRequest="64"
+                                     IconColor="{StaticResource Gray400}"
+                                     HorizontalOptions="Center"/>
+                        <Label Text="No notifications" 
+                               FontSize="18" 
+                               TextColor="{StaticResource Gray500}"
+                               HorizontalOptions="Center"/>
+                        <Label Text="You're all caught up!" 
+                               FontSize="14" 
+                               TextColor="{StaticResource Gray400}"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>
+

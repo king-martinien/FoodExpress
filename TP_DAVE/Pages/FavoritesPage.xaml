@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:TP_DAVE.ViewModels"
+             xmlns:models="clr-namespace:TP_DAVE.Models"
+             xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons"
+             x:Class="TP_DAVE.Pages.FavoritesPage"
+             x:DataType="vm:FavoritesViewModel"
+             Title="Favorites"
+             BackgroundColor="{StaticResource LightGray}">
+
+    <ContentPage.BindingContext>
+        <vm:FavoritesViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Header -->
+        <Grid Grid.Row="0" 
+              Padding="20,10" 
+              BackgroundColor="White"
+              ColumnDefinitions="Auto,*,Auto">
+            <Label Grid.Column="0" 
+                   Text="My Favorites" 
+                   FontSize="24" 
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Black}"
+                   VerticalOptions="Center"/>
+            
+            <Label Grid.Column="2" 
+                   Text="{Binding FavoriteItems.Count, StringFormat='{0} items'}" 
+                   FontSize="14"
+                   TextColor="{StaticResource Gray500}"
+                   VerticalOptions="Center"/>
+        </Grid>
+
+        <!-- Favorites List -->
+        <ScrollView Grid.Row="1">
+            <CollectionView ItemsSource="{Binding FavoriteItems}" 
+                            Margin="20,10"
+                            SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:FoodItem">
+                        <Frame Margin="0,0,0,15" 
+                               Padding="15" 
+                               CornerRadius="15" 
+                               BackgroundColor="White"
+                               HasShadow="True">
+                            <Grid ColumnDefinitions="Auto,*,Auto" 
+                                  RowDefinitions="Auto,Auto,Auto"
+                                  ColumnSpacing="15"
+                                  RowSpacing="5">
+                                
+                                <!-- Food Image Placeholder -->
+                                <Frame Grid.Column="0" 
+                                       Grid.RowSpan="3"
+                                       WidthRequest="100" 
+                                       HeightRequest="100" 
+                                       CornerRadius="10" 
+                                       BackgroundColor="{StaticResource Gray200}"
+                                       HasShadow="False"
+                                       Padding="0"
+                                       VerticalOptions="Start">
+                                    <mi:MauiIcon Icon="{mi:Material Restaurant}" 
+                                                 WidthRequest="40"
+                                                 HeightRequest="40"
+                                                 IconColor="{StaticResource Gray500}"
+                                                 VerticalOptions="Center"
+                                                 HorizontalOptions="Center"/>
+                                </Frame>
+                                
+                                <!-- Title and Favorite Icon -->
+                                <Grid Grid.Column="1" 
+                                      Grid.Row="0"
+                                      ColumnDefinitions="*,Auto">
+                                    <Label Text="{Binding Name}" 
+                                           FontSize="18" 
+                                           FontAttributes="Bold"
+                                           TextColor="{StaticResource Black}"
+                                           VerticalOptions="Center"/>
+                                    
+                                    <mi:MauiIcon Grid.Column="1" 
+                                                 Icon="{mi:Material Favorite}" 
+                                                 WidthRequest="24"
+                                                 HeightRequest="24"
+                                                 IconColor="Red"
+                                                 VerticalOptions="Center"
+                                                 HorizontalOptions="End"/>
+                                </Grid>
+                                
+                                <!-- Price and Weight -->
+                                <HorizontalStackLayout Grid.Column="1" 
+                                                       Grid.Row="1"
+                                                       Spacing="10"
+                                                       Margin="0,5,0,5">
+                                    <Label Text="{Binding Price, StringFormat='${0:F2}'}" 
+                                           FontSize="16" 
+                                           FontAttributes="Bold"
+                                           TextColor="{StaticResource Teal}"
+                                           VerticalOptions="Center"/>
+                                    <Label Text="•" 
+                                           FontSize="14" 
+                                           TextColor="{StaticResource Gray400}"
+                                           VerticalOptions="Center"/>
+                                    <Label Text="{Binding Weight}" 
+                                           FontSize="14" 
+                                           TextColor="{StaticResource Gray500}"
+                                           VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+                                
+                                <!-- Action Buttons -->
+                                <HorizontalStackLayout Grid.Column="1" 
+                                                       Grid.Row="2"
+                                                       Spacing="10"
+                                                       Margin="0,5,0,0">
+                                    <Button Text="Remove" 
+                                            FontSize="12"
+                                            TextColor="{StaticResource Gray600}"
+                                            BackgroundColor="Transparent"
+                                            BorderColor="{StaticResource Gray300}"
+                                            BorderWidth="1"
+                                            CornerRadius="8"
+                                            Padding="15,8"
+                                            HorizontalOptions="Start"/>
+                                    
+                                    <Grid BackgroundColor="{StaticResource Teal}"
+                                          CornerRadius="20"
+                                          WidthRequest="40"
+                                          HeightRequest="40"
+                                          HorizontalOptions="Start"
+                                          VerticalOptions="Center">
+                                        <mi:MauiIcon Icon="{mi:Material Add}" 
+                                                     WidthRequest="20"
+                                                     HeightRequest="20"
+                                                     IconColor="White"
+                                                     VerticalOptions="Center"
+                                                     HorizontalOptions="Center"/>
+                                    </Grid>
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout HorizontalOptions="Center" 
+                                         VerticalOptions="Center"
+                                         Spacing="20"
+                                         Margin="40">
+                        <mi:MauiIcon Icon="{mi:Material FavoriteBorder}" 
+                                     WidthRequest="64"
+                                     HeightRequest="64"
+                                     IconColor="{StaticResource Gray400}"
+                                     HorizontalOptions="Center"/>
+                        <Label Text="No favorites yet" 
+                               FontSize="18" 
+                               TextColor="{StaticResource Gray500}"
+                               HorizontalOptions="Center"/>
+                        <Label Text="Start adding items to your favorites!" 
+                               FontSize="14" 
+                               TextColor="{StaticResource Gray400}"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>
+

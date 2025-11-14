@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="TP_DAVE.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:TP_DAVE"
+    Title="FoodExpress">
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+
+    <ShellContent
+        Title="Menu"
+        ContentTemplate="{DataTemplate local:Pages.SearchPage}"
+        Route="SearchPage" />
+
+    <ShellContent
+        Title="Orders"
+        ContentTemplate="{DataTemplate local:Pages.OrderPage}"
+        Route="OrderPage" />
+
+    <ShellContent
+        Title="Notifications"
+        ContentTemplate="{DataTemplate local:Pages.NotificationsPage}"
+        Route="NotificationsPage" />
+
+    <ShellContent
+        Title="Favorites"
+        ContentTemplate="{DataTemplate local:Pages.FavoritesPage}"
+        Route="FavoritesPage" />
+
+</Shell>
+
